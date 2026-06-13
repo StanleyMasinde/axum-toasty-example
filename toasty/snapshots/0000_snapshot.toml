@@ -1,0 +1,124 @@
+version = 1
+
+[schema]
+
+[[schema.tables]]
+id = 0
+name = "tweets"
+primary_key = { columns = [{ table = 0, index = 0 }], index = { table = 0, index = 0 } }
+
+[[schema.tables.columns]]
+id = { table = 0, index = 0 }
+name = "id"
+ty = "U64"
+storage_ty = { UnsignedInteger = 8 }
+auto_increment = true
+
+[[schema.tables.columns]]
+id = { table = 0, index = 1 }
+name = "user_id"
+ty = "U64"
+storage_ty = { UnsignedInteger = 8 }
+
+[[schema.tables.columns]]
+id = { table = 0, index = 2 }
+name = "in_repy_to"
+ty = "U64"
+storage_ty = { UnsignedInteger = 8 }
+nullable = true
+
+[[schema.tables.columns]]
+id = { table = 0, index = 3 }
+name = "body"
+ty = "String"
+storage_ty = { VarChar = 191 }
+
+[[schema.tables.columns]]
+id = { table = 0, index = 4 }
+name = "created_at"
+ty = "Timestamp"
+storage_ty = { DateTime = 6 }
+
+[[schema.tables.columns]]
+id = { table = 0, index = 5 }
+name = "updated_at"
+ty = "Timestamp"
+storage_ty = { DateTime = 6 }
+
+[[schema.tables.indices]]
+id = { table = 0, index = 0 }
+name = "index_tweets_by_id"
+on = 0
+columns = [{ column = { table = 0, index = 0 }, op = "Eq", scope = "Partition" }]
+unique = true
+primary_key = true
+
+[[schema.tables.indices]]
+id = { table = 0, index = 1 }
+name = "index_tweets_by_user_id"
+on = 0
+columns = [{ column = { table = 0, index = 1 }, op = "Eq", scope = "Partition" }]
+
+[[schema.tables]]
+id = 1
+name = "users"
+primary_key = { columns = [{ table = 1, index = 0 }], index = { table = 1, index = 0 } }
+
+[[schema.tables.columns]]
+id = { table = 1, index = 0 }
+name = "id"
+ty = "U64"
+storage_ty = { UnsignedInteger = 8 }
+auto_increment = true
+
+[[schema.tables.columns]]
+id = { table = 1, index = 1 }
+name = "name"
+ty = "String"
+storage_ty = { VarChar = 191 }
+
+[[schema.tables.columns]]
+id = { table = 1, index = 2 }
+name = "username"
+ty = "String"
+storage_ty = { VarChar = 191 }
+
+[[schema.tables.columns]]
+id = { table = 1, index = 3 }
+name = "email"
+ty = "String"
+storage_ty = { VarChar = 191 }
+
+[[schema.tables.columns]]
+id = { table = 1, index = 4 }
+name = "created_at"
+ty = "Timestamp"
+storage_ty = { DateTime = 6 }
+
+[[schema.tables.columns]]
+id = { table = 1, index = 5 }
+name = "updated_at"
+ty = "Timestamp"
+storage_ty = { DateTime = 6 }
+
+[[schema.tables.indices]]
+id = { table = 1, index = 0 }
+name = "index_users_by_id"
+on = 1
+columns = [{ column = { table = 1, index = 0 }, op = "Eq", scope = "Partition" }]
+unique = true
+primary_key = true
+
+[[schema.tables.indices]]
+id = { table = 1, index = 1 }
+name = "index_users_by_username"
+on = 1
+columns = [{ column = { table = 1, index = 2 }, op = "Eq", scope = "Partition" }]
+unique = true
+
+[[schema.tables.indices]]
+id = { table = 1, index = 2 }
+name = "index_users_by_email"
+on = 1
+columns = [{ column = { table = 1, index = 3 }, op = "Eq", scope = "Partition" }]
+unique = true

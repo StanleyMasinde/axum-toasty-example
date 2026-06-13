@@ -1,0 +1,16 @@
+[package]
+name = "twitter"
+version = "0.1.0"
+edition = "2024"
+
+default-run = "twitter"
+
+[dependencies]
+axum = { version = "0.8.9", features = ['macros'] }
+jiff = "0.2.28"
+serde = { version = "1.0.228", features = ["derive"] }
+toasty = { version = "0.7.0", features = ['mysql', 'jiff'] }
+toasty-cli = "0.7.0"
+tokio = { version = "1.52.3", features = ["full"] }
+validator = { version = "0.20.0", features = ["derive"] }
+
