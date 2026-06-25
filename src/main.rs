@@ -1,4 +1,4 @@
-use std::env;
+use std::env::{self, args};
 
 use axum::{Router, routing::get};
 use twitter::{tweets::routes::routes as tweet_routes, types::AppState};
@@ -9,6 +9,7 @@ async fn main() {
 }
 
 async fn server() {
+    let port = args().nth(1).unwrap_or("3000".to_string());
     let connection_string = env::var("CONNECTION_STRING").unwrap_or_default();
     let db_connection = toasty::Db::builder()
         .models(toasty::models!(crate::*))
@@ -22,7 +23,7 @@ async fn server() {
         .nest("/api", tweet_routes())
         .with_state(app_state);
 
-    let listener = tokio::net::TcpListener::bind("0.0.0.0:3000")
+    let listener = tokio::net::TcpListener::bind(format!("127.0.0.1:{port}"))
         .await
         .expect("Failed to start tokio TCP listerner");
     axum::serve(listener, app)
