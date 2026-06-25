@@ -1,7 +1,4 @@
-use axum::{
-    Router,
-    routing::get,
-};
+use axum::{Router, routing::get};
 
 use crate::{
     tweets::handlers::{all_tweets, create_tweet, delete_tweet, get_tweet_by_id, update_tweet},
