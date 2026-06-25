@@ -26,9 +26,10 @@ async fn server() {
     let listener = tokio::net::TcpListener::bind(format!("127.0.0.1:{port}"))
         .await
         .expect("Failed to start tokio TCP listerner");
+
+    println!("Server running on http://localhost:{port}");
+
     axum::serve(listener, app)
         .await
         .expect("Failed to start Axum server.");
-
-    println!("Server running on http://localhost:3000")
 }
